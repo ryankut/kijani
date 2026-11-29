@@ -22,3 +22,31 @@ export const methodology = {
     },
   ],
 };
+
+export const about = {
+  heroTitle: "Born from breakouts and breakage",
+  heroText: "Organic skin and hair solutions, created to restore confidence.",
+  storyTitle: "Our story",
+  story: [
+    "Kijani was born from acne and hair struggles, and from a wish to restore confidence. We know what breakouts and breakage feel like.",
+    "Every product is designed to solve a real problem and bring out your natural beauty. We make natural, organic and vegan care for skin, hair and babies.",
+    "From breakouts to clear skin. From breakage to healthy, thriving hair. We have been part of our customers' transformation stories, and we are glad to walk this journey with you.",
+  ],
+};
+
+export const stores = [
+  {
+    city: "Nairobi CBD",
+    lines: ["Platinum Plaza, Basement, Shop B08", "Tom Mboya Street, opposite Imenti House"],
+  },
+  {
+    city: "Mombasa CBD",
+    lines: ["Greenland Plaza, 4th Floor, F404"],
+  },
+];
+
+export const contact = {
+  phone: "0781 981 821",
+  phoneHref: "tel:+254781981821",
+  whatsappHref: "https://wa.me/254781981821",
+};

@@ -112,7 +112,6 @@ export default function Footer() {
 
         <div className="border-t border-primary-foreground/20 pt-6 text-center text-sm opacity-75">
           <p className="mb-2">&copy; 2025 Kijani. All rights reserved.</p>
-          <p className="text-xs">Designed &amp; Developed by Sujan Das.</p>
         </div>
       </div>
 

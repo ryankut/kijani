@@ -4,8 +4,8 @@ import Header from '@/components/header'
 import Footer from '@/components/footer'
 
 export const metadata = {
-  title: 'Careers - REHHA',
-  description: 'Join the REHHA team — building beauty and skincare across Kenya.',
+  title: 'Careers - Kijani',
+  description: 'Join the Kijani team — building beauty and skincare across Kenya.',
 }
 
 export default function Careers() {
@@ -16,7 +16,7 @@ export default function Careers() {
       {/* Hero */}
       <section className="bg-secondary/10 py-16 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Careers at REHHA</h1>
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Careers at Kijani</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             We're building the future of skincare in Kenya — one product, one consultation, one customer at a time.
             If you're passionate about beauty, wellness, and making people feel confident in their skin, we'd love to meet you.

@@ -6,13 +6,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'REHHA - Glow Your Everyday Glam',
-  description: 'Where gentle meets glamorous —  Delivers a new standard of clean, modern beauty.',
-
-  authors: [{ 
-    name: 'Sujan Das', 
-    url: 'https://github.com/devsujandas' 
-  }],
+  title: 'Kijani | Natural remedies for your hair and skin',
+  description: 'Organic skin and hair solutions, created to restore confidence.',
 
   icons: {
     icon: '/logo.png',

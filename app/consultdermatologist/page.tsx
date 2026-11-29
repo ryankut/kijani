@@ -4,7 +4,7 @@ import Footer from '@/components/footer'
 import { ConsultBookingForm } from '@/components/consult-booking-form'
 
 export const metadata = {
-  title: 'Consult a Dermatologist - REHHA',
+  title: 'Consult a Dermatologist - KIJANI',
   description: 'Book a skin analysis with a licensed dermatologist in Nairobi. Understand your skin — no guesswork.',
 }
 

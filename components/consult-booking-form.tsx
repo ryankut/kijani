@@ -89,7 +89,7 @@ export function ConsultBookingForm() {
         Book Consultation
       </Button>
       <p className="text-xs text-muted-foreground text-center">
-        By submitting, you agree to be contacted by REHHA regarding your appointment.
+        By submitting, you agree to be contacted by Kijani regarding your appointment.
       </p>
     </form>
   )
