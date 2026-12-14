@@ -170,16 +170,37 @@ export async function updateProduct(id: string, formData: FormData) {
   const newUrls = new Set(result.images.map((i) => i.url));
   const removed = existing.images.filter((img) => !newUrls.has(img.url));
 
+  // Variants are updated in place (matched by size) so orders can reference them later
+  const existingVariants = await db.productVariant.findMany({ where: { productId: id } });
+  const bySize = new Map(existingVariants.map((v) => [v.size.toLowerCase(), v]));
+  const keepSizes = new Set(result.variants.map((v) => v.size.toLowerCase()));
+  const removedVariantIds = existingVariants
+    .filter((v) => !keepSizes.has(v.size.toLowerCase()))
+    .map((v) => v.id);
+
+  const variantOps = result.variants.map((v, i) => {
+    const sku = v.sku || null;
+    const match = bySize.get(v.size.toLowerCase());
+    return match
+      ? db.productVariant.update({
+          where: { id: match.id },
+          data: { size: v.size, price: v.price, stock: v.stock, sku, sortOrder: i },
+        })
+      : db.productVariant.create({
+          data: { productId: id, size: v.size, price: v.price, stock: v.stock, sku, sortOrder: i },
+        });
+  });
+
   await db.$transaction([
     db.productImage.deleteMany({ where: { productId: id } }),
-    db.productVariant.deleteMany({ where: { productId: id } }),
     db.productTag.deleteMany({ where: { productId: id } }),
     db.productCategory.deleteMany({ where: { productId: id } }),
+    db.productVariant.deleteMany({ where: { id: { in: removedVariantIds } } }),
+    ...variantOps,
     db.product.update({
       where: { id },
       data: {
         ...result.data,
-        variants: { create: result.variants.map((v, i) => ({ ...v, sku: v.sku || null, sortOrder: i })) },
         images: { create: result.images.map((img, i) => ({ ...img, sortOrder: i })) },
         tags: { create: result.tagIds.map((tagId) => ({ tagId })) },
         categories: {

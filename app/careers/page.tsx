@@ -100,7 +100,7 @@ export default function Careers() {
                   <p className="text-sm text-muted-foreground">{job.description}</p>
                 </div>
                 <Link
-                  href="mailto:careers@rehha.com?subject=Application"
+                  href="mailto:kutryan254@gmail.com?subject=Application"
                   className="inline-flex items-center justify-center bg-primary text-primary-foreground px-6 py-3 rounded-full font-semibold hover:opacity-90 transition whitespace-nowrap"
                 >
                   Apply Now
@@ -117,13 +117,13 @@ export default function Careers() {
           <h2 className="text-2xl font-bold text-foreground mb-4">Don't See Your Role?</h2>
           <p className="text-muted-foreground mb-6">
             We're always looking for talented people. Send your CV and a short introduction to{' '}
-            <a href="mailto:careers@rehha.com" className="text-primary font-semibold hover:underline">
-              careers@rehha.com
+            <a href="mailto:kutryan254@gmail.com" className="text-primary font-semibold hover:underline">
+              kutryan254@gmail.com
             </a>
             {' '}and we'll keep you in mind.
           </p>
           <a
-            href="mailto:careers@rehha.com"
+            href="mailto:kutryan254@gmail.com"
             className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
           >
             <Mail className="w-5 h-5" />

@@ -144,3 +144,33 @@ model Article {
   @@index([status, publishedAt])
   @@index([categoryId])
 }
+
+enum ConsultationStatus {
+  NEW
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum ConsultationLocation {
+  NAIROBI
+  VIRTUAL
+}
+
+model Consultation {
+  id            String               @id @default(cuid())
+  name          String
+  phone         String
+  email         String?
+  location      ConsultationLocation
+  preferredDate String
+  preferredTime String
+  skinType      String?
+  concern       String?
+  status        ConsultationStatus   @default(NEW)
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@index([status, createdAt])
+  @@index([phone, createdAt])
+}

@@ -1,9 +1,11 @@
 import { requireAdmin } from "@/lib/admin";
 import { signOut } from "./login/actions";
 import Link from "next/link";
+import { db } from "@/lib/db"
 
 export default async function AdminHome() {
   const email = await requireAdmin();
+  const newConsultations = await db.consultation.count({ where: { status: "NEW" } });
   return (
     <main className="min-h-screen bg-background p-8">
       <div className="max-w-5xl mx-auto">
@@ -35,6 +37,17 @@ export default async function AdminHome() {
             <Link href="/admin/articles" className="block bg-card border border-border rounded-2xl p-6 hover:shadow-md transition">
               <h2 className="font-semibold text-foreground">Articles</h2>
               <p className="text-sm text-muted-foreground mt-1">Advice articles shown on the homepage and About page.</p>
+            </Link>
+            <Link href="/admin/consultations" className="block bg-card border border-border rounded-2xl p-6 hover:shadow-md transition">
+              <h2 className="font-semibold text-foreground">
+                Consultations
+                {newConsultations > 0 && (
+                  <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
+                    {newConsultations} new
+                  </span>
+                )}
+              </h2>
+              <p className="text-sm text-muted-foreground mt-1">Skin analysis booking requests.</p>
             </Link>
           </nav>
       </div>
