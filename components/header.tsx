@@ -3,10 +3,12 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Menu, Search, ShoppingCart, User, X, HeadsetIcon } from 'lucide-react';
+import { Menu, Search, ShoppingCart, Package, X, HeadsetIcon } from 'lucide-react';
 import { searchProductsAction } from '@/app/search-actions';
+import { useCart } from '@/lib/cart-store';
 
 export default function Header() {
+  const { count } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   type Product = {
@@ -125,23 +127,23 @@ export default function Header() {
             </div>
 
             <div className="hidden md:flex items-center gap-6">
-              <Link href="/account" className="flex items-center gap-2 hover:text-primary transition">
-                <User className="w-5 h-5" />
-                <span>Account</span>
+              <Link href="/order" className="flex items-center gap-2 hover:text-primary transition">
+                <Package className="w-5 h-5" />
+                <span>Track Order</span>
               </Link>
               <Link href="/cart" className="relative">
                 <ShoppingCart className="w-5 h-5" />
-                <span className="absolute -top-2 -right-2 bg-accent text-accent-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                {count > 0 && <span className="absolute -top-2 -right-2 bg-accent text-accent-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">{count}</span>}
               </Link>
             </div>
 
             <div className="md:hidden flex items-center gap-3">
-              <Link href="/account" className="text-foreground hover:text-primary transition">
-                <User className="w-5 h-5" />
+              <Link href="/order" className="text-foreground hover:text-primary transition">
+                <Package className="w-5 h-5" />
               </Link>
               <Link href="/cart" className="relative">
                 <ShoppingCart className="w-5 h-5" />
-                <span className="absolute -top-2 -right-2 bg-accent text-accent-foreground text-xs font-bold rounded-full w-4 h-4 flex items-center justify-center text-[10px]">0</span>
+                {count > 0 && <span className="absolute -top-2 -right-2 bg-accent text-accent-foreground text-xs font-bold rounded-full w-4 h-4 flex items-center justify-center text-[10px]">{count}</span>}
               </Link>
               <button type="button" onClick={() => setIsOpen(!isOpen)}>
                 {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

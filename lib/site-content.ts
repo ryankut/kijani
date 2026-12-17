@@ -50,3 +50,9 @@ export const contact = {
   phoneHref: "tel:+254781981821",
   whatsappHref: "https://wa.me/254781981821",
 };
+
+export const payment = {
+  // REPLACE with the real Paybill number before launch.
+  paybill: "XXXXXX",
+  businessName: "Kijani",
+};

@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import Link from "next/link";
+import { addToCart } from "@/lib/cart-store";
 import { formatKes } from "@/lib/format";
 
 type Props = {
@@ -151,12 +153,21 @@ export default function ProductDetail({
           <button
             type="button"
             disabled={stock === 0}
-            onClick={() => setNotice("Online ordering is opening soon. This button will work as soon as checkout is ready.")}
+                        onClick={() => {
+              if (!variant) return;
+              addToCart(variant.id, quantity, maxQty);
+              setNotice(`Added ${quantity} to your cart.`);
+            }}
             className="w-full bg-primary text-primary-foreground py-3 rounded-full font-semibold text-lg hover:bg-primary/90 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Add to cart
           </button>
-          {notice && <p className="text-sm text-muted-foreground mt-3">{notice}</p>}
+                    {notice && (
+            <p className="text-sm text-muted-foreground mt-3">
+              {notice}{" "}
+              <Link href="/cart" className="text-primary font-semibold hover:underline">View cart</Link>
+            </p>
+          )}
         </div>
       </div>
     </div>
